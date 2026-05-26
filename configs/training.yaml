@@ -1,0 +1,32 @@
+# Training Configuration for Binary Evolution Stability project
+
+autoencoder:
+  input_dim: 0  # Will be set dynamically based on features
+  hidden_dims: [128, 64, 32]
+  latent_dim: 16
+  dropout: 0.1
+  beta: 1.0  # For VAE
+  type: "standard"  # or "vae"
+  learning_rate: 0.001
+  batch_size: 1024
+  epochs: 100
+  early_stopping_patience: 10
+  val_split: 0.2
+
+classifier:
+  static_hidden_dims: [256, 256, 128]
+  static_embedding_dim: 64
+  temporal_architecture: "bilstm"
+  temporal_embedding_dim: 64
+  fusion_hidden: 128
+  fusion_output_dim: 64
+  learning_rate: 0.0005
+  batch_size: 512
+  epochs: 50
+  val_split: 0.2
+
+data:
+  unified_dataset: "data/engineered/unified_labeled.csv"
+  normalized_dataset: "data/engineered/unified_labeled.csv"
+  normalizer_path: "outputs/normalizer.pkl"
+  random_seed: 42
